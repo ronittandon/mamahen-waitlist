@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mama Hen · Join the waitlist</title>
+  <meta name="description" content="A reminder app that nags you like a mom. Ignore her and she uses your full name. Join the waitlist.">
+  <meta property="og:title" content="Mama Hen knows your full name now 😤">
+  <meta property="og:description" content="A reminder app that nags you like a mom. Join the waitlist.">
+  <meta property="og:image" content="images/hen-waving.png">
+  <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/icon.png">
+  <link rel="apple-touch-icon" href="images/icon.png">
+  <style>
+    /* Colours match the app: ~/Mom App/Brand Identity/Colours.md ("Cocoa Kitchen"). Flat backgrounds, coral = action. */
+    :root {
+      --bg: #F6EFE6; --card: #FFFBF5; --fill: #F1E6D8; --line: #EADFD1;
+      --ink: #2E2420; --ink-soft: #72665C;
+      --accent: #F0566A; --accent-text: #B3404F; --accent-soft: #FDE3E6;
+      --done: #2F9E5B;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1C1613; --card: #2A211C; --fill: #3A2E27; --line: #352A24;
+        --ink: #F6EDE4; --ink-soft: #AE9F93;
+        --accent: #F26576; --accent-text: #FF6B7D; --accent-soft: #45222A;
+        --done: #4CC27A;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      font-size: 17px; line-height: 1.5;
+    }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 0 18px calc(32px + env(safe-area-inset-bottom)); }
+
+    header { display: flex; align-items: center; gap: 10px; padding: 16px 0 4px; }
+    header img { width: 34px; height: 34px; border-radius: 9px; }
+    header .brand { font-weight: 800; font-size: 18px; }
+    header .tag {
+      margin-left: auto; font-size: 13px; font-weight: 700; color: var(--accent-text);
+      background: var(--accent-soft); padding: 5px 11px; border-radius: 999px;
+    }
+
+    .hero { text-align: center; padding: 10px 0 4px; }
+    .hero img { width: 170px; height: auto; }
+    h1 { font-size: 32px; line-height: 1.12; margin: 6px 0 10px; font-weight: 800; letter-spacing: -0.01em; }
+    h1 em { font-style: normal; color: var(--accent-text); }
+    .lead { color: var(--ink-soft); margin: 0 auto; max-width: 440px; }
+
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 30px 0 10px; font-weight: 800; }
+
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; }
+
+    /* Try it: the three names */
+    label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+    input {
+      width: 100%; font: inherit; color: var(--ink); background: var(--fill);
+      border: 2px solid transparent; border-radius: 14px; padding: 13px 14px; outline: none;
+    }
+    input:focus { border-color: var(--accent); }
+    .hint { font-size: 13px; color: var(--ink-soft); margin: 6px 2px 0; }
+
+    .stack { display: grid; gap: 10px; margin-top: 14px; }
+    .note {
+      display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start;
+      background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 11px 12px;
+    }
+    .note img { width: 40px; height: 40px; border-radius: 10px; background: var(--fill); }
+    .note .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
+    .note .top b { color: var(--ink); }
+    .note p { margin: 2px 0 0; font-size: 15px; line-height: 1.35; }
+    .note.angry { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .note.angry p { font-weight: 700; }
+    .note.angry .name { color: var(--accent-text); font-weight: 900; }
+    .note.angry.shake { animation: shake .45s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
+    .blank { display: inline-block; min-width: 7ch; border-bottom: 2px solid currentColor; animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    /* Signup */
+    form { display: grid; gap: 10px; }
+    button {
+      font: inherit; font-weight: 800; font-size: 18px; color: #fff; background: var(--accent);
+      border: 0; border-radius: 999px; padding: 15px 20px; cursor: pointer;
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 70%, #000);
+      transition: transform .08s ease, box-shadow .08s ease;
+    }
+    button:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 70%, #000); }
+    button[disabled] { opacity: .7; cursor: default; }
+    .fine { font-size: 13px; color: var(--ink-soft); margin: 2px 2px 0; }
+    .error { font-size: 14px; color: var(--accent-text); font-weight: 700; margin: 0; min-height: 1em; }
+
+    .success { text-align: center; }
+    .success img { width: 140px; height: auto; }
+    .success h3 { font-size: 24px; margin: 4px 0 6px; }
+    .success p { margin: 0; color: var(--ink-soft); }
+    [hidden] { display: none !important; }
+
+    .points { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .points li { display: flex; gap: 10px; align-items: baseline; }
+
+    details { margin-top: 26px; font-size: 14px; color: var(--ink-soft); }
+    summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+    footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-soft); }
+
+    @media (prefers-reduced-motion: reduce) { .note.angry.shake, .blank { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="images/icon.png" alt="">
+      <span class="brand">Mama Hen</span>
+      <span class="tag">Coming soon</span>
+    </header>
+
+    <section class="hero">
+      <img src="images/hen-waving.png" alt="Mama Hen waving hello" width="170" height="170">
+      <h1>She'll yell your <em>full name</em>. Lovingly.</h1>
+      <p class="lead">A reminder app that nags you like a mom. Water, food, medicine, bedtime. Ignore her, and she gets stricter.</p>
+    </section>
+
+    <h2>Try it</h2>
+    <div class="card">
+      <label for="fullname">Your full name</label>
+      <input id="fullname" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Ronit Tandon" maxlength="40">
+      <p class="hint">Only used for this preview. It never leaves your phone.</p>
+
+      <div class="stack" aria-live="polite">
+        <div class="note">
+          <img src="images/head-soft.png" alt="">
+          <div><div class="top"><b>Mama Hen 💛</b><span>1:30 PM</span></div>
+            <p>Lunch time, Sweetie 🍛 take a break and eat properly.</p></div>
+        </div>
+        <div class="note">
+          <img src="images/head-firm.png" alt="">
+          <div><div class="top"><b>Mama Hen</b><span>2:15 PM</span></div>
+            <p><span id="first"><span class="blank"></span></span>, did you eat lunch? Real food, not chips.</p></div>
+        </div>
+        <div class="note angry" id="angry">
+          <img src="images/head-strict.png" alt="">
+          <div><div class="top"><b>Mama Hen 😤</b><span>3:00 PM</span></div>
+            <p><span class="name" id="full"><span class="blank"></span></span>. I made you food in my head three times already. EAT.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <h2>Get it first</h2>
+    <div class="card">
+      <form id="signup" method="post" novalidate>
+        <label for="email">Your email</label>
+        <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+        <button type="submit" id="go">Join the waitlist 🐔</button>
+        <p class="error" id="err" role="alert"></p>
+        <p class="fine">Launch news and the odd build update, nothing else. Unsubscribe in one click, any time.</p>
+      </form>
+      <div class="success" id="done" hidden>
+        <img src="images/hen-proud.png" alt="Mama Hen looking proud" width="140" height="140">
+        <h3>You're on the list.</h3>
+        <p>Mama Hen will email you when she's ready. Now go drink some water. 💧</p>
+      </div>
+    </div>
+
+    <h2>What you're signing up for</h2>
+    <ul class="points">
+      <li>💧<span>Reminders for water, meals, medicine, stretching and bedtime.</span></li>
+      <li>😤<span>Ignore one, and she follows up. Sweet name, then your real name, then your <b>full</b> name.</span></li>
+      <li>🔒<span>No account and no tracking. Everything in the app stays on your iPhone.</span></li>
+      <li>📱<span>iPhone first. Being built in public on Instagram, from zero.</span></li>
+    </ul>
+
+    <details>
+      <summary>Privacy</summary>
+      <p>This page only collects the email you type into the form. It's stored with Kit, the email service we use, and only used to tell you about the app's launch and progress. We never sell or share it. Every email has an unsubscribe link, and unsubscribing deletes you from the list. The full name in the preview stays in your browser and is never sent anywhere. Questions? Send us a DM on Instagram.</p>
+    </details>
+
+    <footer>Made with love (and nagging) · Mama Hen</footer>
+  </div>
+
+  <script>
+    // ── Set this once you've made the form in Kit (see SETUP.md). ──
+    const KIT_FORM_ID = "REPLACE_WITH_KIT_FORM_ID";
+    const KIT_URL = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
+
+    // Try-it preview: everything stays in the browser.
+    const nameIn = document.getElementById("fullname");
+    const firstEl = document.getElementById("first");
+    const fullEl = document.getElementById("full");
+    const angry = document.getElementById("angry");
+    const blank = '<span class="blank"></span>';
+    let shakeTimer;
+    nameIn.addEventListener("input", () => {
+      const full = nameIn.value.replace(/\s+/g, " ").trim();
+      const first = full.split(" ")[0] || "";
+      if (first) firstEl.textContent = first.charAt(0).toUpperCase() + first.slice(1);
+      else firstEl.innerHTML = blank;
+      if (full) fullEl.textContent = full.toUpperCase();
+      else fullEl.innerHTML = blank;
+      clearTimeout(shakeTimer);
+      shakeTimer = setTimeout(() => {
+        if (!full) return;
+        angry.classList.remove("shake"); void angry.offsetWidth; angry.classList.add("shake");
+        if (navigator.vibrate) navigator.vibrate([60, 80, 60]);
+      }, 450);
+    });
+
+    // Signup → Kit.
+    const form = document.getElementById("signup");
+    const email = document.getElementById("email");
+    const btn = document.getElementById("go");
+    const err = document.getElementById("err");
+    const done = document.getElementById("done");
+    form.action = KIT_URL;
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.textContent = "";
+      const value = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        err.textContent = "That email doesn't look right. Check it again?";
+        email.focus();
+        return;
+      }
+      if (KIT_FORM_ID.startsWith("REPLACE")) {
+        err.textContent = "The waitlist isn't connected yet. Check back soon!";
+        return;
+      }
+      btn.disabled = true; btn.textContent = "Adding you…";
+      try {
+        const body = new FormData();
+        body.append("email_address", value);
+        const res = await fetch(KIT_URL, { method: "POST", body, headers: { Accept: "application/json" } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || (data.status && data.status !== "success")) throw new Error("kit");
+        form.hidden = true; done.hidden = false;
+      } catch (_) {
+        // If the background request is blocked, fall back to a normal form post (Kit shows its own thank-you page).
+        btn.textContent = "Join the waitlist 🐔";
+        HTMLFormElement.prototype.submit.call(form);
+      }
+    });
+  </script>
+</body>
+</html>
