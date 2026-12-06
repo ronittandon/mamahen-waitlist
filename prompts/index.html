@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>The prompts that built my app · Mama Hen</title>
-  <meta name="description" content="The real prompts I sent Claude to build my first iPhone app with zero coding experience, in the order I used them.">
+  <meta name="description" content="Build an app in 7 steps with zero coding: one prompt per step, plus the real prompts I sent Claude to build my first iPhone app.">
   <meta property="og:title" content="The prompts that built my app">
   <meta property="og:description" content="Zero coding experience. These are the exact messages I sent Claude, in order.">
   <meta property="og:image" content="../images/hen-waving.png">
@@ -24,9 +24,71 @@
 
     <section class="hero">
       <p class="kicker">Prompts that built my app</p>
-      <h1>I couldn't code. These are the <em>exact prompts</em> I sent.</h1>
-      <p class="lead">I built my first iPhone app with Claude, starting from zero. These are my real messages from the build, lightly tidied, in the order I used them. Copy them, swap in your own app, and go.</p>
+      <h1>Build an app with <em>zero coding</em>. Every prompt you need.</h1>
+      <p class="lead">First, the 7 steps from idea to App Store, with one prompt each. Then the real messages I sent while building my first iPhone app with Claude, starting from zero. Copy them, swap in your own app, and go.</p>
     </section>
+
+    <h2>Build an app in 7 steps</h2>
+    <p class="lead">One prompt for each step. Swap the [brackets] for your own app.</p>
+    <div class="list" style="margin-top:12px">
+      <article class="card prompt">
+        <div class="meta"><span class="num">1</span>Step 1 of 7 · Find a problem people already have</div>
+        <h3>Validate the idea</h3>
+        <p class="said" data-copy>I want to build an app that [your idea]. Below are posts from r/SomebodyMakeThis and 1-star reviews of the top apps in this space. Group the complaints by theme, rank them by how often they come up, and tell me which problems no app solves well yet.<br><br>[paste the posts and reviews]</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>Where to go:</b> Reddit (r/SomebodyMakeThis, r/AppIdeas), and the 1★ reviews of the top apps in your category on the App Store and Google Play.</p>
+        <p class="why"><b>Why it works:</b> every complaint in a 1★ review is a feature someone is waiting for.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">2</span>Step 2 of 7 · Pick the one thing it has to do</div>
+        <h3>Define your MVP</h3>
+        <p class="said" data-copy>Here's my app idea and the problems I found: [paste]. Define the MVP (minimum viable product): the one core feature that solves the biggest problem. List everything else as version 2, and tell me why each one can wait.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p class="why"><b>Why it works:</b> a small app that works ships. A big app that's half done doesn't.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">3</span>Step 3 of 7 · Write the plan before the code</div>
+        <h3>Build a PRD</h3>
+        <p class="said" data-copy>Write a PRD (product requirements document) for my app: [idea + MVP]. Cover the problem, the target user, core features, the user flow, every screen, and what's out of scope. Before you write it, interview me. Ask me questions in rounds until there are no gaps. Don't guess.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p class="why"><b>Why it works:</b> the PRD is what you hand the AI for every step after this. Questions make it use your answers instead of guesses.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">4</span>Step 4 of 7 · Lock the look before anything is built</div>
+        <h3>Design first</h3>
+        <p class="said" data-copy>Here are screenshots of apps whose design I like: [attach]. Using my PRD, create a design system for my app: a colour palette with hex codes, a font pairing, a type scale, spacing, corner radius and button styles. Then wireframe every screen in the user flow. Avoid the generic AI look: no purple gradients, no glassy cards.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>Where to go:</b> Mobbin for real screens from real apps, and Figma for wireframes.</p>
+        <p class="why"><b>Why it works:</b> one design system keeps every screen consistent, so the app doesn't look AI-built.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">5</span>Step 5 of 7 · One screen at a time</div>
+        <h3>Pick your stack and build</h3>
+        <p class="said" data-copy>I want my app on [iPhone only / iPhone and Android]. Recommend the tech stack (SwiftUI or Expo) and explain why in plain English. Then set up the project and build only the first screen from my PRD and design system. Stop when it runs, tell me how to open it, and wait for me before the next screen.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>Where to go:</b> an AI coding agent like Claude Code or Cursor. SwiftUI needs Xcode on a Mac. Expo builds for iPhone and Android.</p>
+        <p class="why"><b>Why it works:</b> asking for the whole app at once gets you a mess you can't fix. One screen at a time, you always know what broke.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">6</span>Step 6 of 7 · Watch real people use it</div>
+        <h3>Beta test</h3>
+        <p class="said" data-copy>I'm putting my app on TestFlight for 10 beta testers. Walk me through the setup step by step. Then write 5 tasks for testers to try without any help, and a short feedback form. When I paste their answers, turn them into a fix list ranked by how many people hit each problem.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>Where to go:</b> TestFlight (needs the Apple Developer Program, $99/year). For Android, Google Play's internal testing.</p>
+        <p class="why"><b>Why it works:</b> you know how your app works, so you can't see where it's confusing. Testers can.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">7</span>Step 7 of 7 · Submit to the stores</div>
+        <h3>Ship it</h3>
+        <p class="said" data-copy>I'm ready to submit my app to the App Store and Google Play. Give me the full launch checklist: privacy policy, store listing, screenshots in the right sizes, description, keywords, age rating, and the most common reasons apps get rejected in review. Then check my app against each item.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>Where to go:</b> App Store Connect (Apple Developer Program, $99/year) and Google Play Console ($25 one-time). Both need a privacy policy URL.</p>
+        <p class="why"><b>Why it works:</b> most rejections are boring, fixable things. Catch them before review, not after.</p>
+      </article>
+    </div>
+
+    <h2 style="margin-top:44px">My real prompts from the build</h2>
+    <p class="lead">The exact messages I sent while building Mama Hen.</p>
 
     <h2>Start</h2>
     <div class="list">
@@ -160,7 +222,7 @@
     // Copy buttons: copy the prompt text above each button.
     document.querySelectorAll('.copy').forEach(btn => {
       btn.addEventListener('click', async () => {
-        const text = btn.previousElementSibling.textContent.trim();
+        const text = btn.previousElementSibling.innerText.trim();
         try { await navigator.clipboard.writeText(text); }
         catch {
           const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
