@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Review your app like Apple would · Mama Hen</title>
+  <meta name="description" content="A free prompt that reviews your app the way Apple's reviewers would, plus the 5 most common reasons apps get rejected and how to fix them.">
+  <meta property="og:title" content="Review your app like Apple would">
+  <meta property="og:description" content="One prompt to catch App Store rejections before you submit, plus the 5 common reasons and their fixes.">
+  <meta property="og:image" content="../images/hen-waving.png">
+  <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../images/icon.png" alt="">
+      <a class="brand" href="../">Mama Hen</a>
+      <span class="tag">Free prompt</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Before you hit Submit</p>
+      <h1>Review your app the way <em>Apple's reviewers</em> would</h1>
+      <p class="lead">A real person at Apple tests every app before it goes live. This prompt makes your AI do that review first, so you find the problems before they do.</p>
+    </section>
+
+    <h2>The prompt</h2>
+    <div class="list">
+      <article class="card prompt">
+        <div class="meta"><span class="num">★</span>Run it before every submission</div>
+        <h3>Act as an Apple App Reviewer</h3>
+        <p class="said" data-copy style="white-space:pre-line">Act as an Apple App Store reviewer. Review my app against Apple's App Review Guidelines before I submit it.
+
+Check these first, because they cause the most rejections:
+1. Guideline 2.1 App Completeness: can a reviewer sign in? (Is there a demo account?) Any crashes, placeholder or "coming soon" content, broken links, or buttons that do nothing?
+2. Guideline 5.1.1(v): if users can create an account, can they delete it inside the app?
+3. Guideline 4.8 Login Services: if I use Google, Facebook or another third-party login, do I also offer a privacy-focused option such as Sign in with Apple?
+4. Guideline 5.1.1 Privacy: is there a privacy policy link in the app and the listing? Does every permission pop-up explain clearly why it's needed? Does my App Store privacy label match what the app actually collects?
+5. Guideline 4.2 Minimum Functionality: does it feel like a real app, not a website in a wrapper?
+
+Then check everything else in the guidelines that applies to my app.
+
+For each item, tell me PASS or FAIL, explain why in plain English, and give me the exact fix. Finish with a list of what to fix first.
+
+My app: [what it does, who it's for, how people sign in, and what data it collects. Or, if you can see my project, read the code.]</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>How to use it:</b> if you build with an AI coding agent like Claude Code or Cursor, run it inside your project so it can read the code. Otherwise, paste it into any AI chat with a description and screenshots of every screen.</p>
+        <p class="why"><b>Why it works:</b> it checks the rules that trip up most first apps, then the rest, and gives you fixes instead of just a list of problems.</p>
+      </article>
+    </div>
+
+    <h2>The 5 reasons apps get rejected</h2>
+    <div class="list">
+      <article class="card check">
+        <span class="num">1</span>
+        <div>
+          <h3>Apple can't log in</h3>
+          <p>If your app has a login and the reviewer can't sign in, they can't test it, so it's rejected (guideline 2.1).</p>
+          <ul>
+            <li><b>Fix:</b> make a demo account with real-looking data.</li>
+            <li>In App Store Connect, open your version, go to <b>App Review Information</b>, tick <b>Sign-in required</b>, and add the username and password.</li>
+            <li>Check the demo account still works on the day you submit.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Demo account added</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">2</span>
+        <div>
+          <h3>It looks unfinished</h3>
+          <p>One crash, one "coming soon" screen, one button that does nothing. Apple wants the finished app, not a preview (guideline 2.1).</p>
+          <ul>
+            <li><b>Fix:</b> on a real iPhone, tap every button and open every screen.</li>
+            <li>Remove placeholder text, test links and features that aren't ready yet.</li>
+            <li>Test with no internet and with a brand-new account, too.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Every button tested</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">3</span>
+        <div>
+          <h3>No way to delete your account</h3>
+          <p>If people can create an account, they must be able to delete it inside the app. Not by emailing you (guideline 5.1.1(v)).</p>
+          <ul>
+            <li><b>Fix:</b> add <b>Delete account</b> in Settings, easy to find.</li>
+            <li>Delete the account and its data, not just sign out.</li>
+            <li>Apple's guide: <a href="https://developer.apple.com/support/offering-account-deletion-in-your-app/" target="_blank" rel="noopener">Offering account deletion in your app</a></li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Delete account works</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">4</span>
+        <div>
+          <h3>Google or Facebook login only</h3>
+          <p>If you use a third-party login, you also need a privacy-focused option (guideline 4.8).</p>
+          <ul>
+            <li><b>Fix:</b> add <b>Sign in with Apple</b> next to your other logins.</li>
+            <li>Apps that only use their own email and password login don't need this.</li>
+            <li>Apple's page: <a href="https://developer.apple.com/sign-in-with-apple/" target="_blank" rel="noopener">Sign in with Apple</a></li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Login options sorted</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">5</span>
+        <div>
+          <h3>Privacy gaps</h3>
+          <p>Missing privacy policy, vague permission pop-ups, or a privacy label that doesn't match the app (guideline 5.1.1).</p>
+          <ul>
+            <li><b>Fix:</b> put a privacy policy link in the app and in App Store Connect.</li>
+            <li>Every permission pop-up says exactly why: "to send your water reminders", not "this app needs notifications".</li>
+            <li>Fill in the privacy label honestly: <a href="https://developer.apple.com/app-store/app-privacy-details/" target="_blank" rel="noopener">App privacy details</a></li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Privacy covered</label>
+        </div>
+      </article>
+    </div>
+
+    <p class="why" style="margin-top:14px">Guideline numbers are from <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener">Apple's App Review Guidelines</a>, which Apple updates from time to time. Always check the latest version.</p>
+
+    <h2>What I'm building</h2>
+    <div class="card cta">
+      <img src="../images/hen-waving.png" alt="Mama Hen waving" width="120" height="120">
+      <h3>Mama Hen</h3>
+      <p>A reminder app that nags you like a mom. Ignore her, and she uses your full name. I'm running it through this exact review before launch. Get it first.</p>
+      <a class="button" href="../">Join the waitlist 🐔</a>
+    </div>
+
+    <footer>Built in public on <a href="https://www.instagram.com/ronittandon/">Instagram</a> · Mama Hen · More free guides: <a href="../prompts/">prompts</a></footer>
+  </div>
+
+  <script>
+    // Copy button: copy the prompt text above it, keeping line breaks.
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.previousElementSibling.innerText.trim();
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+        }
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
