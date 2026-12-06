@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Check your AI-built app for 4 security holes · Mama Hen</title>
+  <meta name="description" content="A free prompt that audits your AI-built app for 4 common security holes: keys in the app, an open database, secrets on GitHub and no spending limit. With the fixes.">
+  <meta property="og:title" content="4 security holes in AI-built apps">
+  <meta property="og:description" content="One prompt to audit your project, plus the 4 holes and how to fix each one.">
+  <meta property="og:image" content="../images/hen-waving.png">
+  <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="stylesheet" href="../guides.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../images/icon.png" alt="">
+      <a class="brand" href="../">Mama Hen</a>
+      <span class="tag">Free prompt</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Before you launch</p>
+      <h1>Check your AI-built app for <em>4 security holes</em></h1>
+      <p class="lead">AI writes code fast, but it doesn't always keep your secrets safe. This prompt audits your whole project for the four holes that catch most first apps, and tells you how to fix each one.</p>
+    </section>
+
+    <h2>The audit prompt</h2>
+    <div class="list">
+      <article class="card prompt">
+        <div class="meta"><span class="num">★</span>Run it before launch, and after big changes</div>
+        <h3>Act as a security reviewer</h3>
+        <p class="said" data-copy style="white-space:pre-line">Act as a security reviewer for my app before launch. Audit the whole project and check for:
+
+1. Secret keys in the app: any API keys, tokens or passwords in code that ships to users' phones or browsers. Tell me which ones must move to a server or backend function.
+2. Open database: if I use Supabase or Firebase, is every table protected (Row Level Security / security rules)? Could a user read or change another user's data?
+3. Secrets in Git: is my .env (or any secrets file) in .gitignore? Is any secret already in my Git history? If yes, tell me to rotate it.
+4. Spending limits: which paid APIs do I use, and where do I set a monthly limit or billing alert for each?
+
+For each one: PASS or FAIL, the exact files involved, why it matters in plain English, and the fix step by step. Don't change any code until I say OK.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p><b>How to use it:</b> run it inside your project with an AI coding agent like Claude Code or Cursor, so it can read every file. A chat without your code can only guess.</p>
+        <p class="why"><b>Why it works:</b> "Don't change any code until I say OK" means you see every problem first, and nothing gets quietly rewritten.</p>
+      </article>
+    </div>
+
+    <h2>The 4 holes</h2>
+    <div class="list">
+      <article class="card check">
+        <span class="num">1</span>
+        <div>
+          <h3>Your API key is inside your app</h3>
+          <p>Anything inside an app can be pulled out by someone who downloads it. If a secret key is in there, they can use it, and you pay.</p>
+          <ul>
+            <li><b>Fix:</b> keep secret keys on a server or a backend function. Your app asks the server, and the server uses the key.</li>
+            <li>Public keys that are made to be shared (like Supabase's "anon" key) are fine in the app, as long as hole 2 is closed.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> No secret keys in the app</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">2</span>
+        <div>
+          <h3>Your database is open</h3>
+          <p>On Supabase, the key in your app is public by design. If Row Level Security (RLS) is off on a table, anyone with that key can read or change it.</p>
+          <ul>
+            <li><b>Fix:</b> turn on RLS for every table, then add policies so each user only sees their own data.</li>
+            <li>Supabase guide: <a href="https://supabase.com/docs/guides/database/postgres/row-level-security" target="_blank" rel="noopener">Row Level Security</a></li>
+            <li>Using Firebase instead? Check your <a href="https://firebase.google.com/docs/rules" target="_blank" rel="noopener">Security Rules</a>.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> RLS on every table</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">3</span>
+        <div>
+          <h3>Your keys are on GitHub</h3>
+          <p>Bots scan public GitHub repos for leaked keys all the time. Your <b>.env</b> file is where keys usually live.</p>
+          <ul>
+            <li><b>Fix:</b> add <b>.env</b> to your <b>.gitignore</b> file before your first commit.</li>
+            <li>If a key was ever pushed, <b>replace it</b> in that service's dashboard. Deleting the file isn't enough, because it stays in your Git history.</li>
+            <li>GitHub can warn you: <a href="https://docs.github.com/en/code-security/secret-scanning" target="_blank" rel="noopener">secret scanning</a></li>
+          </ul>
+          <label class="tick"><input type="checkbox"> .env ignored, leaked keys replaced</label>
+        </div>
+      </article>
+
+      <article class="card check">
+        <span class="num">4</span>
+        <div>
+          <h3>No spending limit</h3>
+          <p>If someone gets your key, they can run up a huge bill overnight.</p>
+          <ul>
+            <li><b>Fix:</b> in every AI or cloud service you pay for, set a monthly usage limit, and a billing alert too.</li>
+            <li>Look under <b>Billing</b> or <b>Limits</b> in that service's dashboard. Some services only send alerts and don't stop spending, so check which yours does.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Limits and alerts set</label>
+        </div>
+      </article>
+    </div>
+
+    <p class="why" style="margin-top:14px">This is a first check, not a full security review. If your app handles payments, health data or anything sensitive, get a professional review before launch.</p>
+
+    <h2>What I'm building</h2>
+    <div class="card cta">
+      <img src="../images/hen-waving.png" alt="Mama Hen waving" width="120" height="120">
+      <h3>Mama Hen</h3>
+      <p>A reminder app that nags you like a mom. Ignore her, and she uses your full name. Built with Claude, with zero coding. Get it first.</p>
+      <a class="button" href="../">Join the waitlist 🐔</a>
+    </div>
+
+    <footer>Built in public on <a href="https://www.instagram.com/ronittandon/">Instagram</a> · Mama Hen · More free guides: <a href="../prompts/">prompts</a> · <a href="../skills/">skills</a> · <a href="../apple-review/">Apple review</a></footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.previousElementSibling.innerText.trim();
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+        }
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = 'Copy prompt'; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
