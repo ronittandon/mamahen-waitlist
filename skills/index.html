@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3 Claude skills for building apps · Mama Hen</title>
+  <meta name="description" content="3 Claude skills that make building an app easier, even if you can't code: frontend-design, skill-creator and HyperFrames. What each does, how to add it, and a prompt to start.">
+  <meta property="og:title" content="3 Claude skills for building apps">
+  <meta property="og:description" content="frontend-design, skill-creator and HyperFrames: what they do, how to add them, and a prompt to start.">
+  <meta property="og:image" content="../images/hen-waving.png">
+  <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="stylesheet" href="../guides.css">
+  <style>
+    .said.cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+    .said.cmd::before { content: "Paste into Claude Code"; }
+    .said.term::before { content: "Paste into Terminal"; }
+    .said.ask::before { content: "Then ask Claude"; }
+    .how { margin: 12px 0 0; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); font-size: 15px; }
+    .how b { color: var(--ink); }
+    .how ol { margin: 6px 0 0; padding-left: 20px; }
+    .how li { margin: 3px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../images/icon.png" alt="">
+      <a class="brand" href="../">Mama Hen</a>
+      <span class="tag">Free guide</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Claude skills for app builders</p>
+      <h1>3 skills that make building an app <em>way easier</em></h1>
+      <p class="lead">A skill is a small file that teaches Claude one job, really well. Claude only uses it when the task needs it. Here's what each one does, how to add it, and a prompt to try first.</p>
+    </section>
+
+    <h2>Two ways to add a skill</h2>
+    <div class="card how" style="margin-top:0">
+      <p style="margin:0"><b>In the Claude app or claude.ai:</b> go to <b>Customize → Skills</b>. Turn on any skill Anthropic already provides, or tap <b>+</b> to upload one as a ZIP. The ZIP has to contain the skill's folder, not just the SKILL.md file.</p>
+      <p style="margin:10px 0 0"><b>In Claude Code:</b> ask Claude to install it for you (each skill below has the exact message). Skills you turn on in the Claude app also show up in Claude Code when you're signed in with the same account.</p>
+    </div>
+
+    <h2>The 3 skills</h2>
+    <div class="list">
+      <article class="card prompt">
+        <div class="meta"><span class="num">1</span>Design it</div>
+        <h3>frontend-design</h3>
+        <p>Makes Claude design distinctive, polished screens instead of the generic "AI app" look: no default purple gradients, real typography, a clear style.</p>
+        <p class="said cmd" data-copy>Install the frontend-design skill from github.com/anthropics/skills into ~/.claude/skills/frontend-design, then tell me when it's ready.</p>
+        <button class="copy" type="button">Copy</button>
+        <p class="said ask" data-copy style="margin-top:12px">Use the frontend-design skill to redesign my home screen. My app is [what it does] for [who]. Pick one bold style that fits, explain it in two lines, then build it. No purple gradients, no glassy cards.</p>
+        <button class="copy" type="button">Copy</button>
+        <p class="why"><b>Free:</b> from <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic's skills on GitHub</a>.</p>
+      </article>
+
+      <article class="card prompt">
+        <div class="meta"><span class="num">2</span>Teach Claude your rules</div>
+        <h3>skill-creator</h3>
+        <p>Helps you make your own skill: your app's colours, fonts, tone and rules, written once. After that, Claude follows them every time without you repeating yourself.</p>
+        <p class="said cmd" data-copy>Install the skill-creator skill from github.com/anthropics/skills into ~/.claude/skills/skill-creator, then tell me when it's ready.</p>
+        <button class="copy" type="button">Copy</button>
+        <p class="said ask" data-copy style="margin-top:12px">Use skill-creator to make a skill called "my-app-style" for my app. Interview me first: colours (hex codes), fonts, spacing, tone of voice, words to never use, and rules for how screens should look. Then write the skill and test it on one screen.</p>
+        <button class="copy" type="button">Copy</button>
+        <p class="why"><b>Free:</b> from <a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic's skills on GitHub</a>. In the Claude app, check Customize → Skills first: it may already be there to turn on.</p>
+      </article>
+
+      <article class="card prompt">
+        <div class="meta"><span class="num">3</span>Launch it</div>
+        <h3>HyperFrames</h3>
+        <p>Makes videos with Claude: your launch video, an app demo, captions, motion graphics. I edit every one of my reels with it.</p>
+        <p class="said cmd term" data-copy>npx hyperframes skills update hyperframes</p>
+        <button class="copy" type="button">Copy</button>
+        <p style="font-size:14px">Needs <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> on your computer. Open a new Claude Code session after installing so it picks the skill up.</p>
+        <p class="said ask" data-copy style="margin-top:12px">Use HyperFrames to make a 20-second vertical launch video for my app. Show the problem in one line, then 3 screenshots of the app with short captions, then the app name and "Coming soon". Ask me for the screenshots first.</p>
+        <button class="copy" type="button">Copy</button>
+        <p class="why"><b>More:</b> <a href="https://hyperframes.heygen.com" target="_blank" rel="noopener">hyperframes.heygen.com</a></p>
+      </article>
+    </div>
+
+    <p class="why" style="margin-top:14px">Skill names and menus change from time to time. If a step doesn't match what you see, ask Claude: "How do I add the [name] skill?"</p>
+
+    <h2>What I'm building with these</h2>
+    <div class="card cta">
+      <img src="../images/hen-waving.png" alt="Mama Hen waving" width="120" height="120">
+      <h3>Mama Hen</h3>
+      <p>A reminder app that nags you like a mom. Ignore her, and she uses your full name. Built with Claude, with zero coding. Get it first.</p>
+      <a class="button" href="../">Join the waitlist 🐔</a>
+    </div>
+
+    <footer>Built in public on <a href="https://www.instagram.com/ronittandon/">Instagram</a> · Mama Hen · More free guides: <a href="../prompts/">prompts</a> · <a href="../apple-review/">Apple review</a></footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const text = btn.previousElementSibling.innerText.trim();
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+        }
+        const old = btn.textContent; btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = old; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
