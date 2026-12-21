@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build a mascot for your app with AI · Mama Hen</title>
+  <meta name="description" content="Four steps and copy-paste prompts to make an app mascot with AI, and keep it the same character in every picture.">
+  <meta property="og:title" content="Build a mascot for your app with AI">
+  <meta property="og:description" content="Four steps, with the prompts to copy. Same character, every time.">
+  <meta property="og:image" content="../images/hen-waving.png">
+  <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="../images/icon.png">
+  <link rel="apple-touch-icon" href="../images/icon.png">
+  <link rel="stylesheet" href="../guides.css">
+  <style>
+    .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px; }
+    .moods img { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px; }
+    .pic { width: 150px; height: auto; display: block; margin: 12px auto 0; }
+    .mood { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: start; }
+    .mood img { width: 76px; height: auto; }
+    .mood h3 { margin: 0 0 8px; }
+    details { margin-top: 12px; font-size: 15px; }
+    summary { cursor: pointer; font-weight: 800; color: var(--accent-text); padding: 6px 0; }
+    details p { color: var(--ink-soft); }
+    @media (max-width: 420px) { .mood { grid-template-columns: 56px 1fr; gap: 10px; } .mood img { width: 56px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="../images/icon.png" alt="">
+      <a class="brand" href="../">Mama Hen</a>
+      <span class="tag">Free prompts</span>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">Free guide</p>
+      <h1>Build a mascot for your app <em>with AI</em></h1>
+      <p class="lead">I can't draw. My app still has its own character, in 17 pictures that all look like the same hen. I made them with ChatGPT Images, and Claude helped me pick the character. Here are the four steps, with the prompts to copy.</p>
+      <div class="moods">
+        <img src="../images/mascot/waving.png" alt="Mama Hen waving" width="400" height="400">
+        <img src="../images/mascot/cheering.png" alt="Mama Hen cheering" width="400" height="400">
+        <img src="../images/mascot/strict.png" alt="Mama Hen angry, holding a wooden spoon" width="400" height="400">
+        <img src="../images/mascot/sleepy.png" alt="Mama Hen sleepy in a nightcap" width="400" height="400">
+      </div>
+    </section>
+
+    <h2>The four steps</h2>
+    <div class="list">
+      <article class="card prompt">
+        <div class="meta"><span class="num">1</span>Ask Claude, before you draw anything</div>
+        <h3>Find out what fits</h3>
+        <p class="said" data-copy>I'm building an app that [what it does] for [who it's for]. I want a mascot. Suggest 3 characters that would suit it. For each one, tell me why it fits, who it might leave out, and which moods it could show. Then recommend one.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p class="why"><b>Why it works:</b> you get reasons you can judge, not just a nice picture. My app is about moms, and the obvious answer was a human mom. Claude suggested a hen instead, because a drawn mom only looks like one person's mom.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">2</span>In ChatGPT Images</div>
+        <h3>Make one master picture</h3>
+        <p class="said" data-copy style="white-space:pre-line">Design a mascot character called [name] for a [friendly / calm / playful] iPhone app that [what it does].
+
+It is a [animal or character] with [body shape], [2 or 3 features people will remember] and [eyes and face]. It wears [one simple thing, like an apron or a scarf].
+
+Style: modern flat cartoon illustration, clean bold outlines of even thickness, simple flat colours with only very soft shading, like a premium iPhone app mascot. No text. No other characters.
+
+Colours: body [#hex], main feature [#hex], clothing [#hex], outlines [#hex].
+
+Full body, standing, facing the viewer, gentle warm smile. Centred, with space around it. Transparent background, PNG, 1024x1024.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <img class="pic" src="../images/mascot/master.png" alt="The Mama Hen master picture" width="400" height="400">
+        <details><summary>See what I wrote for Mama Hen</summary><p>Design a mascot character called Mama Hen for a friendly iPhone reminder app where a loving, slightly naggy mom reminds you to drink water, eat and sleep. She is a chubby, round, white hen with a soft egg-shaped body, a bright red comb with three rounded bumps, a small orange-yellow beak, big friendly black eyes with a white shine, and pink blush circles on her cheeks. She wears a pink apron with a small red heart in the middle. Style: modern flat cartoon illustration, clean bold dark-brown outlines of even thickness, simple flat colours…</p></details>
+        <p class="why"><b>Why it works:</b> exact shapes and colour codes leave less for the AI to guess. Keep trying until one picture feels right, then save it. That's your master.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">3</span>Every picture after that</div>
+        <h3>Attach the master, change one thing</h3>
+        <p class="said" data-copy>Using the attached character, show it [new pose or mood]. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+        <button class="copy" type="button">Copy prompt</button>
+        <p class="why"><b>Why it works:</b> the AI copies from your picture instead of inventing a new character. Attach the <b>master</b> every time, not the last picture you made, so small changes don't add up.</p>
+      </article>
+      <article class="card prompt">
+        <div class="meta"><span class="num">4</span>In your app</div>
+        <h3>Give every moment a mood</h3>
+        <p>List the moments in your app, then pick a mood for each one. In mine:</p>
+        <p>✅ Everything done: <b>cheering</b><br>⏰ Falling behind: <b>worried</b><br>🙄 Reminder ignored: <b>firm, then angry</b><br>🌙 Late at night: <b>sleepy</b></p>
+        <p class="why"><b>Why it works:</b> a mascot that reacts to people feels alive. One that never changes is just a logo.</p>
+      </article>
+    </div>
+
+    <h2>Mood prompts to copy</h2>
+    <div class="list">
+      <article class="card mood">
+        <img src="../images/mascot/cheering.png" alt="Mama Hen cheering" width="400" height="400">
+        <div>
+          <h3>Celebrating</h3>
+          <p class="said" data-copy>Using the attached character, show it cheering with joy: both arms thrown up in the air, eyes happily closed, big open smile, feet slightly off the ground as if jumping, a few small colourful confetti pieces around it. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </article>
+      <article class="card mood">
+        <img src="../images/mascot/proud.png" alt="Mama Hen proud" width="400" height="400">
+        <div>
+          <h3>Proud</h3>
+          <p class="said" data-copy>Using the attached character, show it bursting with pride: hands clasped together under its chin, happy tears in the corners of its eyes, big smile, a few small sparkles around its head. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </article>
+      <article class="card mood">
+        <img src="../images/mascot/worried.png" alt="Mama Hen worried" width="400" height="400">
+        <div>
+          <h3>Worried</h3>
+          <p class="said" data-copy>Using the attached character, show it looking worried: eyebrows tilted up in the middle, small wobbly frown, one hand on its cheek, a single blue sweat drop on the side of its head. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </article>
+      <article class="card mood">
+        <img src="../images/mascot/strict.png" alt="Mama Hen angry" width="400" height="400">
+        <div>
+          <h3>Angry, but funny</h3>
+          <p class="said" data-copy>Using the attached character, show it properly cross, in a funny cartoon way: angry slanted eyebrows, red flushed cheeks, little puffs of steam above its head, one hand on its hip. Comedic, never frightening. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </article>
+      <article class="card mood">
+        <img src="../images/mascot/phone.png" alt="Mama Hen holding a phone" width="400" height="400">
+        <div>
+          <h3>Asking for notifications</h3>
+          <p class="said" data-copy>Using the attached character, show it holding a smartphone up in one hand, turning its screen towards the viewer. The screen shows a single red heart. Its other hand points at the phone. Hopeful, encouraging smile. Same character, same proportions, same colours, same outline thickness and style as the reference. Only change what's described. No text. Transparent background, PNG, 1024x1024.</p>
+          <button class="copy" type="button">Copy prompt</button>
+        </div>
+      </article>
+    </div>
+
+    <h2>When it goes wrong</h2>
+    <div class="list">
+      <article class="card prompt">
+        <h3 style="margin-top:0">The character starts to change</h3>
+        <p class="said" data-copy>Closer to the reference: same body shape, same features, same clothing. Only change the expression.</p>
+        <button class="copy" type="button">Copy line</button>
+      </article>
+      <article class="card prompt">
+        <h3 style="margin-top:0">The transparent background is fake</h3>
+        <p>Several of mine came back with a grey and white checkerboard painted into the picture. Ask for a plain white background, then remove it on a Mac in Preview: <b>Tools → Remove Background</b>.</p>
+      </article>
+      <article class="card prompt">
+        <h3 style="margin-top:0">It disappears in Dark mode</h3>
+        <p>Check every picture on a light and a dark background. My sleepy hen's dark "z" vanished at night, so I made it white.</p>
+      </article>
+      <article class="card prompt">
+        <h3 style="margin-top:0">It's too busy when it's small</h3>
+        <p>Shrink it to the size of an app icon. I dropped my hen's glasses because they covered her eyes, and her eyes show the mood.</p>
+      </article>
+    </div>
+
+    <h2>The app she lives in</h2>
+    <div class="card cta">
+      <img src="../images/hen-waving.png" alt="Mama Hen waving" width="120" height="120">
+      <h3>Mama Hen</h3>
+      <p>A reminder app that nags you like a mom. Ignore her, and she uses your full name. Built with Claude, with zero coding. Get it first.</p>
+      <a class="button" href="../">Join the beta 🐔</a>
+    </div>
+
+    <footer>Built in public on <a href="https://www.instagram.com/ronittandon/">Instagram</a> · Mama Hen · More free guides: <a href="../prompts/">prompts</a> · <a href="../stack/">my stack</a> · <a href="../secure/">security</a>
+      <p class="aff">The DM that sent you here was automated with ManyChat. <a href="https://manychat.partnerlinks.io/ltm5ru7e51qp-ogcg6e" target="_blank" rel="sponsored noopener">Try ManyChat Pro free for a month</a> <span>(affiliate link)</span></p>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy').forEach(btn => {
+      const label = btn.textContent;
+      btn.addEventListener('click', async () => {
+        const src = btn.previousElementSibling;
+        const text = src.innerText.trim();
+        try { await navigator.clipboard.writeText(text); }
+        catch {
+          const r = document.createRange(); r.selectNodeContents(src);
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+        }
+        btn.textContent = 'Copied ✓'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = label; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
