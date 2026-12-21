@@ -1,4 +1,4 @@
-/* Shared style for the free guides (prompts/, checklist/). Same "Cocoa Kitchen" colours as the waitlist page. */
+/* Shared style for the free guides (prompts/, checklist/). Same "Cocoa Kitchen" colours as the sign-up page. */
 :root {
   --bg: #F6EFE6; --card: #FFFBF5; --fill: #F1E6D8; --line: #EADFD1;
   --ink: #2E2420; --ink-soft: #72665C;
@@ -77,7 +77,7 @@ h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em; color: 
 .tick { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--ink-soft); margin-top: 6px; cursor: pointer; }
 .tick input { width: 20px; height: 20px; accent-color: var(--done); }
 
-/* the waitlist block */
+/* the sign-up block */
 .cta { text-align: center; }
 .cta img { width: 120px; height: auto; }
 .cta h3 { font-size: 22px; margin: 2px 0 6px; }

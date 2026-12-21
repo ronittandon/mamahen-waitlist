@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Mama Hen · Join the waitlist</title>
-  <meta name="description" content="A reminder app that nags you like a mom. Ignore her and she uses your full name. Join the waitlist.">
-  <meta property="og:title" content="Mama Hen knows your full name now 😤">
-  <meta property="og:description" content="A reminder app that nags you like a mom. Join the waitlist.">
-  <meta property="og:image" content="images/hen-waving.png">
+  <title>Mama Hen · Beta testers wanted</title>
+  <meta name="description" content="Try Mama Hen before anyone else and tell me what breaks. iPhone only for now.">
+  <meta property="og:title" content="Beta testers wanted 🐔">
+  <meta property="og:description" content="Try Mama Hen before anyone else and tell me what breaks. iPhone only for now.">
+  <meta property="og:image" content="https://ronittandon.github.io/mamahen-waitlist/images/hen-waving.png">
   <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="images/icon.png">
@@ -56,7 +56,6 @@
 
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 16px; }
 
-    /* Try it: the three names */
     label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 6px; }
     input {
       width: 100%; font: inherit; color: var(--ink); background: var(--fill);
@@ -64,23 +63,6 @@
     }
     input:focus { border-color: var(--accent); }
     .hint { font-size: 13px; color: var(--ink-soft); margin: 6px 2px 0; }
-
-    .stack { display: grid; gap: 10px; margin-top: 14px; }
-    .note {
-      display: grid; grid-template-columns: 40px 1fr; gap: 10px; align-items: start;
-      background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 11px 12px;
-    }
-    .note img { width: 40px; height: 40px; border-radius: 10px; background: var(--fill); }
-    .note .top { display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft); }
-    .note .top b { color: var(--ink); }
-    .note p { margin: 2px 0 0; font-size: 15px; line-height: 1.35; }
-    .note.angry { border: 2px solid var(--accent); background: var(--accent-soft); }
-    .note.angry p { font-weight: 700; }
-    .note.angry .name { color: var(--accent-text); font-weight: 900; }
-    .note.angry.shake { animation: shake .45s ease; }
-    @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(3px)} }
-    .blank { display: inline-block; min-width: 7ch; border-bottom: 2px solid currentColor; animation: blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity: .25; } }
 
     /* Signup */
     form { display: grid; gap: 10px; }
@@ -108,7 +90,15 @@
     summary { cursor: pointer; font-weight: 700; color: var(--ink); }
     footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 13px; color: var(--ink-soft); }
 
-    @media (prefers-reduced-motion: reduce) { .note.angry.shake, .blank { animation: none; } }
+    .check { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; font-weight: 600; margin: 4px 0; cursor: pointer; }
+    .check input { width: 24px; height: 24px; margin: 0; padding: 0; accent-color: var(--accent); }
+    input:focus-visible, button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    a { color: var(--accent-text); font-weight: 700; }
+    .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .steps li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+    .steps .n { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-text); font-weight: 800; display: grid; place-items: center; }
+    .steps b { display: block; }
+    .steps span { color: var(--ink-soft); font-size: 15px; }
   </style>
 </head>
 <body>
@@ -116,102 +106,70 @@
     <header>
       <img src="images/icon.png" alt="">
       <span class="brand">Mama Hen</span>
-      <span class="tag">Coming soon</span>
+      <span class="tag">iPhone only</span>
     </header>
 
     <section class="hero">
       <img src="images/hen-waving.png" alt="Mama Hen waving hello" width="170" height="170">
-      <h1>She'll yell your <em>full name</em>. Lovingly.</h1>
-      <p class="lead">A reminder app that nags you like a mom. Water, food, medicine, bedtime. Ignore her, and she gets stricter.</p>
+      <h1>Help me <em>break</em> my app.</h1>
+      <p class="lead">Mama Hen is a reminder app that nags you like a mom. Try her before anyone else, and tell me what goes wrong.</p>
     </section>
 
-    <h2>Try it</h2>
-    <div class="card">
-      <label for="fullname">Your full name</label>
-      <input id="fullname" type="text" autocomplete="name" autocapitalize="words" placeholder="e.g. Ronit Tandon" maxlength="40">
-      <p class="hint">Only used for this preview. It never leaves your phone.</p>
-
-      <div class="stack" aria-live="polite">
-        <div class="note">
-          <img src="images/head-soft.png" alt="">
-          <div><div class="top"><b>Mama Hen 💛</b><span>1:30 PM</span></div>
-            <p>Lunch time, Sweetie 🍛 take a break and eat properly.</p></div>
-        </div>
-        <div class="note">
-          <img src="images/head-firm.png" alt="">
-          <div><div class="top"><b>Mama Hen</b><span>2:15 PM</span></div>
-            <p><span id="first"><span class="blank"></span></span>, did you eat lunch? Real food, not chips.</p></div>
-        </div>
-        <div class="note angry" id="angry">
-          <img src="images/head-strict.png" alt="">
-          <div><div class="top"><b>Mama Hen 😤</b><span>3:00 PM</span></div>
-            <p><span class="name" id="full"><span class="blank"></span></span>. I made you food in my head three times already. EAT.</p></div>
-        </div>
-      </div>
-    </div>
-
-    <h2>Get it first</h2>
+    <h2>Join the beta</h2>
     <div class="card">
       <form id="signup" method="post" novalidate>
         <label for="email">Your email</label>
-        <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-        <button type="submit" id="go">Join the waitlist 🐔</button>
+        <input id="email" name="email_address" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="err" required>
+        <label class="check" for="iphone">
+          <input id="iphone" type="checkbox" aria-describedby="err" required>
+          <span>I have an iPhone with iOS 18 or later</span>
+        </label>
+        <button type="submit" id="go">Join the beta 🐔</button>
         <p class="error" id="err" role="alert"></p>
-        <p class="fine">Launch news and the odd build update, nothing else. Unsubscribe in one click, any time.</p>
+        <p class="fine">Free to test. I'll email your invite when testing opens, plus news about the app. Unsubscribe any time.</p>
       </form>
-      <div class="success" id="done" hidden>
+      <div class="success" id="done" tabindex="-1" hidden>
         <img src="images/hen-proud.png" alt="Mama Hen looking proud" width="140" height="140">
-        <h3>You're on the list.</h3>
-        <p>Mama Hen will email you when she's ready. Now go drink some water. 💧</p>
+        <h3>You're on the beta list.</h3>
+        <p>Your invite isn't here yet. I'll email it when testing opens, so check your spam folder too.</p>
       </div>
     </div>
 
-    <h2>What you're signing up for</h2>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><div class="n" aria-hidden="true">1</div><div><b>Sign up</b><span>Leave your email above.</span></div></li>
+      <li><div class="n" aria-hidden="true">2</div><div><b>Wait for your invite</b><span>Apple has to approve the test version first. I'll email you when it's ready.</span></div></li>
+      <li><div class="n" aria-hidden="true">3</div><div><b>Install it</b><span>The invite opens in TestFlight, Apple's free app for trying apps early.</span></div></li>
+      <li><div class="n" aria-hidden="true">4</div><div><b>Tell me what breaks</b><span>Use her for a few days. Bugs, confusing screens, bad jokes: I want all of it.</span></div></li>
+    </ol>
+
+    <h2>What you'll be testing</h2>
     <ul class="points">
       <li>💧<span>Reminders for water, meals, medicine, stretching and bedtime.</span></li>
-      <li>😤<span>Ignore one, and she follows up. Sweet name, then your real name, then your <b>full</b> name.</span></li>
-      <li>🔒<span>No account and no tracking. Everything in the app stays on your iPhone.</span></li>
-      <li>📱<span>iPhone first. Being built in public on Instagram, from zero.</span></li>
+      <li>😤<span>Ignore one and she gets stricter, until she uses your <b>full</b> name.</span></li>
+      <li>🧲<span>Her kitchen, with your reminders on the fridge.</span></li>
     </ul>
 
     <details>
+      <summary>Good to know</summary>
+      <p>This is a test version, so expect bugs. Don't rely on it for medicine or anything important yet. Keep your usual reminders on.</p>
+    </details>
+    <details>
       <summary>Privacy</summary>
-      <p>This page only collects the email you type into the form. It's stored with Kit, the email service we use, and only used to tell you about the app's launch and progress. We never sell or share it. Every email has an unsubscribe link, and unsubscribing deletes you from the list. The full name in the preview stays in your browser and is never sent anywhere. Questions? Send us a DM on Instagram.</p>
+      <p>This page only collects your email. It's stored with Kit, the email service I use, and only used for your beta invite and news about the app. I never sell or share it, and every email has an unsubscribe link. When you test through TestFlight, Apple shares crash reports, basic usage and any feedback you send with me. Questions? Send me a DM on Instagram.</p>
     </details>
 
     <footer>Made with love (and nagging) · Mama Hen</footer>
   </div>
 
   <script>
-    // ── Set this once you've made the form in Kit (see SETUP.md). ──
+    // ── Kit form that collects the sign-ups. ──
     const KIT_FORM_ID = "10272579";
     const KIT_URL = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
 
-    // Try-it preview: everything stays in the browser.
-    const nameIn = document.getElementById("fullname");
-    const firstEl = document.getElementById("first");
-    const fullEl = document.getElementById("full");
-    const angry = document.getElementById("angry");
-    const blank = '<span class="blank"></span>';
-    let shakeTimer;
-    nameIn.addEventListener("input", () => {
-      const full = nameIn.value.replace(/\s+/g, " ").trim();
-      const first = full.split(" ")[0] || "";
-      if (first) firstEl.textContent = first.charAt(0).toUpperCase() + first.slice(1);
-      else firstEl.innerHTML = blank;
-      if (full) fullEl.textContent = full.toUpperCase();
-      else fullEl.innerHTML = blank;
-      clearTimeout(shakeTimer);
-      shakeTimer = setTimeout(() => {
-        if (!full) return;
-        angry.classList.remove("shake"); void angry.offsetWidth; angry.classList.add("shake");
-        if (navigator.vibrate) navigator.vibrate([60, 80, 60]);
-      }, 450);
-    });
-
-    // Signup → Kit.
     const form = document.getElementById("signup");
     const email = document.getElementById("email");
+    const iphone = document.getElementById("iphone");
     const btn = document.getElementById("go");
     const err = document.getElementById("err");
     const done = document.getElementById("done");
@@ -226,8 +184,9 @@
         email.focus();
         return;
       }
-      if (KIT_FORM_ID.startsWith("REPLACE")) {
-        err.textContent = "The waitlist isn't connected yet. Check back soon!";
+      if (!iphone.checked) {
+        err.textContent = "The beta only works on an iPhone with iOS 18 or later. Tick the box if that's you.";
+        iphone.focus();
         return;
       }
       btn.disabled = true; btn.textContent = "Adding you…";
@@ -237,10 +196,10 @@
         const res = await fetch(KIT_URL, { method: "POST", body, headers: { Accept: "application/json" } });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || (data.status && data.status !== "success")) throw new Error("kit");
-        form.hidden = true; done.hidden = false;
+        form.hidden = true; done.hidden = false; done.focus();
       } catch (_) {
         // If the background request is blocked, fall back to a normal form post (Kit shows its own thank-you page).
-        btn.textContent = "Join the waitlist 🐔";
+        btn.disabled = false; btn.textContent = "Join the beta 🐔";
         HTMLFormElement.prototype.submit.call(form);
       }
     });
