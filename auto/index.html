@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Send a DM the second someone comments: the setup · Mama Hen</title>
-  <meta name="description" content="The comment-to-DM automation every creator uses, set up step by step with ManyChat: connect Instagram, pick a keyword, write the DM, go live.">
-  <meta property="og:title" content="Comment a word, get a DM: how to set it up">
-  <meta property="og:description" content="The exact steps behind every 'comment a word' reel, with the DM texts to copy.">
+  <title>Build your own comment-to-DM system with AI · Mama Hen</title>
+  <meta name="description" content="How I built my own comment-to-DM system with AI and zero coding: the Meta app, the safe key, the prompt, and putting it online for free.">
+  <meta property="og:title" content="Comment a word, get a DM: build your own">
+  <meta property="og:description" content="No coding and no monthly tool. The steps I followed, with the prompt to copy.">
   <meta property="og:image" content="../images/hen-waving.png">
   <meta name="theme-color" content="#F6EFE6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
@@ -15,9 +15,6 @@
   <link rel="stylesheet" href="../guides.css">
   <style>
     .note { margin: 0 0 14px; font-size: 14px; }
-    .start { text-align: center; }
-    .start .button { margin-top: 6px; }
-    .start small { display: block; margin-top: 8px; opacity: .75; }
   </style>
 </head>
 <body>
@@ -30,122 +27,135 @@
 
     <section class="hero">
       <p class="kicker">You just saw it work</p>
-      <h1>Send a DM the second <em>someone comments</em></h1>
-      <p class="lead">You commented a word and a DM arrived straight away. Nobody typed it. It's an automation, and this is exactly how to set one up for your own page, in about 15 minutes.</p>
+      <h1>Build your own <em>comment-to-DM</em> system</h1>
+      <p class="lead">You commented a word and a DM arrived. Nobody typed it. It's a small program I built with AI, with zero coding and no monthly tool. These are the steps I followed.</p>
     </section>
-
-    <p class="note">This guide uses ManyChat, the tool I use for every "comment a word" reel. Links to it on this page are affiliate links: if you sign up, I may earn a commission, at no extra cost to you.</p>
-
-    <div class="card start">
-      <p style="margin:0 0 4px"><b>The tool:</b> ManyChat. There's a free plan to start, and my link gives you <b>your first month of Pro free</b>.</p>
-      <a class="button" href="https://manychat.partnerlinks.io/ltm5ru7e51qp-ogcg6e" target="_blank" rel="sponsored noopener">Try ManyChat Pro free for a month</a>
-      <small>(affiliate link) · Check what the free plan includes on ManyChat's pricing page before you choose.</small>
-    </div>
-
-    <h2>Before you start</h2>
-    <div class="list">
-      <article class="card check">
-        <span class="num">1</span>
-        <div>
-          <h3>Let tools send your DMs</h3>
-          <p>On your phone, in Instagram: <b>Settings → Messages and story replies → Message controls → Connected tools → Allow access to messages: ON</b>.</p>
-          <ul><li>Your account needs to be a professional account (Creator or Business). Switching is free, in Settings.</li></ul>
-          <label class="tick"><input type="checkbox"> Access to messages is on</label>
-        </div>
-      </article>
-    </div>
 
     <h2>The setup</h2>
     <div class="list">
       <article class="card check">
+        <span class="num">1</span>
+        <div>
+          <h3>Get your accounts ready</h3>
+          <ul>
+            <li><b>Instagram:</b> a professional account (Creator or Business). Switching is free, in Settings.</li>
+            <li><b>Facebook:</b> your own login. Meta needs it to register you as a developer. You don't need a Facebook Page.</li>
+            <li><b>Cloudflare:</b> a free account. This is where the program runs, so your computer can stay off.</li>
+            <li><b>An AI that can work on your computer.</b> I used Claude Code.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> All four ready</label>
+        </div>
+      </article>
+
+      <article class="card check">
         <span class="num">2</span>
         <div>
-          <h3>Connect Instagram to ManyChat</h3>
-          <p>Create your account, choose <b>Instagram</b>, and log in through Instagram or Meta when it asks. You sign in yourself; ManyChat never sees your password.</p>
-          <label class="tick"><input type="checkbox"> Instagram connected</label>
+          <h3>Create a Meta app</h3>
+          <p>Register at <b>developers.facebook.com</b>, then press <b>Create App</b>.</p>
+          <ul>
+            <li>Use case: <b>Manage messaging &amp; content on Instagram</b>. It's under Business messaging.</li>
+            <li>Connect a <b>business portfolio</b>. It's free to create, and the setup page won't open without one.</li>
+            <li>You can skip business verification for now.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> App created</label>
         </div>
       </article>
 
       <article class="card check">
         <span class="num">3</span>
         <div>
-          <h3>Start from the comment template</h3>
-          <p><b>Automations → New Automation</b>, then pick the template for <b>auto-DMing links from comments</b>. It builds the trigger and the DM for you.</p>
-          <label class="tick"><input type="checkbox"> Template picked</label>
+          <h3>Allow only what it needs</h3>
+          <p>Open <b>API setup with Unified login</b> and create a configuration. Then press <b>Edit permissions</b> and keep only these three:</p>
+          <ul>
+            <li>instagram_basic</li>
+            <li>instagram_manage_comments</li>
+            <li>instagram_manage_messages</li>
+          </ul>
+          <p>Untick ads and publishing. This program never needs them.</p>
+          <label class="tick"><input type="checkbox"> Only three permissions left</label>
         </div>
       </article>
 
       <article class="card check">
         <span class="num">4</span>
         <div>
-          <h3>Set the trigger and the keyword</h3>
+          <h3>Connect your Instagram</h3>
           <ul>
-            <li><b>Trigger:</b> comments on a post or reel. Choose <b>any post or reel</b> so one keyword works on every future reel.</li>
-            <li><b>Keyword:</b> one short word people will actually type, like <b>GUIDE</b>. Add the lowercase version too.</li>
-            <li>Match it as a <b>whole word</b>, so "guidelines" doesn't trigger it.</li>
+            <li>Press <b>Add account</b> and invite your own account as an <b>Instagram Tester</b>.</li>
+            <li>On Instagram's website, go to <b>Settings → Apps and websites → Tester invitations</b> and accept it.</li>
+            <li>Back on Meta, press <b>Generate token</b> and log in. If you see <b>Allow access to messages</b>, turn it on.</li>
           </ul>
-          <label class="tick"><input type="checkbox"> Keyword set</label>
+          <label class="tick"><input type="checkbox"> Account connected</label>
         </div>
       </article>
 
       <article class="card check">
         <span class="num">5</span>
         <div>
-          <h3>Turn on a public reply</h3>
-          <p>Reply to the comment automatically, so people know to check their DMs. Add 3 versions so it doesn't look robotic:</p>
-          <p class="said" data-copy style="white-space:pre-line">Sent! Check your DMs 📩
-In your DMs now ✨
-Done, check your inbox 💌</p>
-          <button class="copy" type="button">Copy replies</button>
-          <label class="tick"><input type="checkbox"> Public reply on</label>
+          <h3>Treat the key like a password</h3>
+          <p>Meta shows the key <b>only once</b>. Anyone who has it can read your comments and send DMs as you.</p>
+          <ul>
+            <li>Never paste it into an AI chat, a file or a screenshot.</li>
+            <li>Ask your AI for a command that saves it from your clipboard to your computer's password store.</li>
+            <li>Turn on two-step login on Cloudflare, because the key will live there too.</li>
+          </ul>
+          <label class="tick"><input type="checkbox"> Key saved, never shared</label>
         </div>
       </article>
 
       <article class="card check">
         <span class="num">6</span>
         <div>
-          <h3>Write the DM in two messages</h3>
-          <p><b>Message 1</b> has a button. When they tap it, the conversation properly opens, so the link is more likely to arrive and get opened.</p>
-          <p class="said" data-copy style="white-space:pre-line">Hey! Thanks for commenting 🙌 I've put everything in one place for you. Tap below and I'll send it over 👇</p>
-          <button class="copy" type="button">Copy message 1</button>
-          <p>Button: <b>Send it</b>, which goes to Message 2.</p>
-          <p class="said" data-copy style="white-space:pre-line">Here you go! Save this so you can find it later 📌</p>
-          <button class="copy" type="button">Copy message 2</button>
-          <p>Button: <b>Open it</b>, with your link.</p>
-          <label class="tick"><input type="checkbox"> Both messages written</label>
+          <h3>Give your AI this prompt</h3>
+          <p>Change the [brackets] first.</p>
+          <p class="said" data-copy style="white-space:pre-line">Build me a small program that replies to Instagram comments with a DM. I can't code, so explain each step simply and do as much as you can yourself.
+
+What it should do:
+- Every minute, check the comments on my own Instagram posts
+- If a comment is one of my keywords, send that person one DM with my link
+- My keywords and messages: [KEYWORD] sends "[your message and link]"
+
+Rules:
+- Use Meta's official Instagram API only. My Meta app uses "API setup with Unified login"
+- Read Meta's current documentation before you write anything
+- Never answer the same comment twice, even if something crashes halfway
+- Ignore my own comments and any comment made before I switch it on
+- An everyday word only counts when the comment is basically just that word
+- My access key must never appear in a file, in a log or in this chat. Keep it in my Mac's Keychain, and as an encrypted secret online
+- Run it on Cloudflare Workers' free plan with a one-minute timer
+
+Before it goes live:
+1. Test everything against a pretend Instagram
+2. Show me which comments it found, without sending anything
+3. Ask me before you send one real test DM
+4. Ask me again before you switch it on</p>
+          <button class="copy" type="button">Copy prompt</button>
+          <label class="tick"><input type="checkbox"> Prompt sent</label>
         </div>
       </article>
 
       <article class="card check">
         <span class="num">7</span>
         <div>
-          <h3>Skip "follow to get it"</h3>
-          <p>You can make people follow before they get the link. I leave it <b>off</b>: every extra step loses people, and a good reel gets the follows on its own.</p>
-          <label class="tick"><input type="checkbox"> Follow gate off</label>
-        </div>
-      </article>
-
-      <article class="card check">
-        <span class="num">8</span>
-        <div>
-          <h3>Name it, go live, test it</h3>
+          <h3>Test it with a real person</h3>
           <ul>
-            <li>Name the automation after the keyword, then press <b>Set live</b>.</li>
-            <li><b>Test from a friend's account:</b> your own comments usually don't trigger it.</li>
-            <li>Check that the reply appears, the DM arrives, and the button opens your link. Then delete the test comment.</li>
+            <li>Ask a friend to comment your keyword. Your own comments won't trigger it.</li>
+            <li>Check that the DM arrives. If they don't follow you, it lands in <b>Message requests</b>.</li>
+            <li>Open the link from inside the DM.</li>
+            <li>A new Cloudflare timer can take up to 15 minutes to start, so don't panic.</li>
           </ul>
-          <label class="tick"><input type="checkbox"> Tested from another account</label>
+          <label class="tick"><input type="checkbox"> A friend got the DM</label>
         </div>
       </article>
     </div>
 
-    <h2>If nothing arrives</h2>
+    <h2>Know this before you start</h2>
     <div class="card">
       <ul style="margin:0">
-        <li>Check step 1 again: <b>Allow access to messages</b> must be on.</li>
-        <li>Make sure the automation says <b>Live</b>, not draft.</li>
-        <li>Check the keyword match: whole word, and both upper and lower case.</li>
-        <li>Test from someone else's account, not your own.</li>
+        <li><b>It takes longer than a ready-made tool.</b> If you want this running in a few minutes, use a tool instead.</li>
+        <li><b>One DM per comment.</b> Instagram allows a single message, within 7 days, until the person replies. So put your link in that first message.</li>
+        <li><b>Meta's review:</b> mine works on my own account without it. Meta's pages aren't clear on this, so test with a friend before you promise anything in a reel. You'd need the review to run it for other people's accounts.</li>
+        <li><b>Hidden comments:</b> if Instagram hides a comment, the program may not see it.</li>
       </ul>
     </div>
 
@@ -154,14 +164,8 @@ Done, check your inbox 💌</p>
       <ul style="margin:0">
         <li><b>One keyword per reel.</b> Say it, show it on the last frame, and put it in the caption.</li>
         <li><b>Send something worth having:</b> a guide, a checklist, a prompt. The keyword only works if the reward is real.</li>
-        <li><b>Use the same word every time</b> for the same kind of thing, so your followers learn it.</li>
+        <li><b>Test the keyword before you post,</b> every time.</li>
       </ul>
-    </div>
-
-    <div class="card start" style="margin-top:14px">
-      <p style="margin:0 0 4px">Ready to set yours up?</p>
-      <a class="button" href="https://manychat.partnerlinks.io/ltm5ru7e51qp-ogcg6e" target="_blank" rel="sponsored noopener">Try ManyChat Pro free for a month</a>
-      <small>(affiliate link)</small>
     </div>
 
     <h2>What I'm building</h2>
